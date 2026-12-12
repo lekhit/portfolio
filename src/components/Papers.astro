@@ -1,0 +1,6 @@
+---
+import { papers } from '../data/site';
+---
+<ul class="posts">
+  {papers.map((p) => <li><span>Report</span><div><a href={p.href}>{p.title}</a><p>{p.text}</p></div></li>)}
+</ul>

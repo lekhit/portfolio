@@ -1,0 +1,21 @@
+---
+import { getPosts, formatDate } from '../data/posts';
+import { link } from '../data/site';
+interface Props { limit?: number }
+const posts = (await getPosts()).slice(0, Astro.props.limit);
+---
+{posts.length > 0 ? (
+  <ul class="posts">
+    {posts.map(({ entry, draft }) => (
+      <li>
+        <time datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDate(entry.data.date)}</time>
+        <div>
+          <a href={link(`/writing/${entry.id}/`)}>{entry.data.title}</a>{draft && <em>Draft, only on this machine</em>}
+          <p>{entry.data.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="empty">The first article is on its way. Until then, there are two longer write-ups below, or you can <a href={link('/rss.xml')}>subscribe by RSS</a>.</p>
+)}

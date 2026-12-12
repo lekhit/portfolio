@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { experience, education } from '../data/site';
+---
+<Base title="About" description="Lekhit Borole’s background: UC Davis, UC Berkeley, NIT Hamirpur, and software engineering at Zeta.">
+  <div class="title band"><h1>About</h1><p class="lead">I understand things by building them from the bottom.</p></div>
+  <section class="band prose-wrap">
+    <div class="prose">
+      <p>When I wanted to know how a language model works, I wrote one in C++, starting with the tensor library underneath it. Right now I’m learning Rust the same way, by writing a neural network with no machine learning crates until it can play tic-tac-toe.</p>
+      <p>Before grad school I spent a year and a half at Zeta in Bangalore, first as an intern and then as an engineer, on the systems that turn very large files into reports. Much of that work was making them do less: streaming a file instead of holding it in memory, and not reading the same data twice.</p>
+      <p>At UC Davis my research has covered what a language model can safely forget while it runs, and how a farm robot can measure fruit it only glimpses. I finish my master’s in June 2027.</p>
+    </div>
+  </section>
+  <section class="band tint">
+    <h2>Experience</h2>
+    <ul class="posts roles">
+      {experience.map((e) => (
+        <li><span>{e.when}</span><div><h3>{e.role}</h3><p>{e.place}</p><ul>{e.points.map((p) => <li>{p}</li>)}</ul></div></li>
+      ))}
+    </ul>
+  </section>
+  <section class="band">
+    <h2>Education</h2>
+    <ul class="posts roles">{education.map((e) => <li><span>{e.when}</span><div><h3>{e.school}</h3><p>{e.what}</p></div></li>)}</ul>
+    <h2 class="next">Also</h2>
+    <ul class="posts roles">
+      <li><span>May 2026</span><div><h3>First place, UC Davis AIFS x Meta Wearables Hackathon</h3><p>With the Metabud team.</p></div></li>
+      <li><span>CodeChef</span><div><h3>4-star competitive programmer</h3><p>Best contest rank 54 of 1,816.</p></div></li>
+      <li><span>Languages</span><div><h3>English, Hindi and Marathi</h3></div></li>
+    </ul>
+  </section>
+</Base>

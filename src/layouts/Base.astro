@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import { site, link } from '../data/site';
+
+interface Props { title?: string; description?: string; type?: 'website' | 'article' }
+const { title, description = site.description, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(link('/social.png'), Astro.site);
+const nav = [['Work', '/work/'], ['Writing', '/writing/'], ['About', '/about/']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name}: writing`} href={link('/rss.xml')} />
+    <link rel="sitemap" href={link('/sitemap-index.xml')} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top band">
+      <a class="home" href={link('/')}>Lekhit Borole</a>
+      <nav aria-label="Main">
+        {nav.map(([label, path]) => (
+          <a href={link(path)} aria-current={Astro.url.pathname.startsWith(link(path)) ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="band">
+      <p class="say">Working on inference, kernels, or machines that measure things? I’d like to hear from you.</p>
+      <ul>
+        {site.email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
+        <li><a href={site.linkedin}>LinkedIn</a></li>
+        <li><a href={site.github}>GitHub</a></li>
+        <li><a href={link('/rss.xml')}>RSS</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

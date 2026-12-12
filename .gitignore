@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+# Unfinished posts stay on this machine. Move one to src/content/writing/ to publish it.
+drafts/
+.claude/

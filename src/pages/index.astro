@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Analyzer from '../components/Analyzer.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import PostList from '../components/PostList.astro';
+import Papers from '../components/Papers.astro';
+import { projects, site, link } from '../data/site';
+---
+<Base>
+  <div class="hero band">
+    <div class="intro">
+      <h1>Lekhit Borole</h1>
+      <p class="lead">I build systems that skip work they don’t have to do.</p>
+      <p>I’m a computer science master’s student at UC Davis, and a visiting graduate student at UC Berkeley for fall 2026. I work on LLM inference, GPU programming and data systems. Before that I was a software engineer at Zeta in Bangalore.</p>
+      <p class="links"><a class="button" href={link('/work/')}>See my work</a><a href={site.github}>GitHub</a><a href={site.linkedin}>LinkedIn</a></p>
+    </div>
+    <div><Analyzer /></div>
+  </div>
+
+  <section class="band">
+    <h2>Selected work</h2>
+    {projects.filter((p) => p.featured).map((p) => <ProjectRow project={p} />)}
+    <p class="more"><a href={link('/work/')}>All projects</a></p>
+  </section>
+
+  <section class="band tint">
+    <h2>Writing</h2>
+    <PostList limit={4} />
+    <Papers />
+  </section>
+</Base>

@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import Papers from '../../components/Papers.astro';
+---
+<Base title="Writing" description="Articles and reports by Lekhit Borole on systems, LLM inference and things built from scratch.">
+  <div class="title band"><h1>Writing</h1><p class="lead">Notes on what I’m building, what worked and what didn’t.</p></div>
+  <section class="band"><PostList /></section>
+  <section class="band tint"><h2>Reports</h2><Papers /></section>
+</Base>

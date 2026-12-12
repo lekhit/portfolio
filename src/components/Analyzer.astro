@@ -1,0 +1,55 @@
+---
+// A small version of the SysQL analyzer, limited to the name and user columns.
+// The first answer is in the HTML, so the panel still reads correctly without JavaScript.
+---
+<section class="analyzer" aria-labelledby="an-title">
+  <h2 id="an-title">Can this query have an answer?</h2>
+  <div class="query">
+    <code>SELECT time, pid FROM processes</code>
+    <div class="where">
+      <label for="an-name">WHERE name =</label>
+      <select id="an-name">
+        <option value="">anything</option><option>curl</option><option selected>ssh</option><option>date</option><option>python</option>
+      </select>
+      <label for="an-user">AND user =</label>
+      <select id="an-user">
+        <option value="">anyone</option><option>root</option><option selected>daemon</option><option>ubuntu</option>
+      </select>
+    </div>
+  </div>
+  <ol>
+    <li data-user="root"><code>RECORD WHERE user = 'root'</code><span>ruled out, kept only root</span></li>
+    <li data-name="curl"><code>RECORD WHERE name = 'curl'</code><span>ruled out, kept only curl</span></li>
+    <li data-name="date"><code>RECORD WHERE name = 'date'</code><span>ruled out, kept only date</span></li>
+  </ol>
+  <p class="verdict" data-verdict="skip" role="status"><strong>Skip</strong> <span>No recording could have kept a match. The log stays closed.</span></p>
+</section>
+<p class="caption">A small working copy of the analyzer I wrote for SysQL. Change the query and it checks every past recording before deciding whether the log is worth reading.</p>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.analyzer')!;
+  const name = root.querySelector<HTMLSelectElement>('#an-name')!;
+  const user = root.querySelector<HTMLSelectElement>('#an-user')!;
+  const verdict = root.querySelector<HTMLElement>('.verdict')!;
+
+  function analyze() {
+    let possible = 0;
+    for (const row of root.querySelectorAll<HTMLElement>('li')) {
+      // A recording pins at most one column. It is ruled out when the query wants a different value there.
+      const pin = row.dataset.name ?? row.dataset.user!;
+      const wanted = row.dataset.name ? name.value : user.value;
+      const open = !wanted || wanted === pin;
+      if (open) possible++;
+      row.classList.toggle('open', open);
+      row.querySelector('span')!.textContent = open ? 'might hold a match' : `ruled out, kept only ${pin}`;
+    }
+    verdict.dataset.verdict = possible ? 'run' : 'skip';
+    verdict.querySelector('strong')!.textContent = possible ? 'Run' : 'Skip';
+    verdict.querySelector('span')!.textContent = possible
+      ? `${possible} of 3 recordings could hold a match. Read the log.`
+      : 'No recording could have kept a match. The log stays closed.';
+  }
+  name.addEventListener('change', analyze);
+  user.addEventListener('change', analyze);
+  analyze();
+</script>
